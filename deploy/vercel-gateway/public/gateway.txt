@@ -1,0 +1,1 @@
+Ruang Kelas gateway: all public routes are served by the application backend.

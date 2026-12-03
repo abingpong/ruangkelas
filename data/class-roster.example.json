@@ -1,0 +1,22 @@
+{
+  "className": "D4 Teknik Komputer C",
+  "source": "Contoh data dummy. Salin ke data/class-roster.json lalu isi dengan daftar kelas asli (file asli tidak di-commit).",
+  "students": [
+    {
+      "nrp": "3225600080",
+      "name": "Muhammad Nabil Syah Putra"
+    },
+    {
+      "nrp": "3225600078",
+      "name": "Mahasiswa Contoh Satu"
+    },
+    {
+      "nrp": "3225600079",
+      "name": "Mahasiswa Contoh Dua"
+    },
+    {
+      "nrp": "3225600081",
+      "name": "Mahasiswa Contoh Tiga"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "semesterId": "semester-2-archive",
+  "semester": "Semester 2",
+  "className": "D4 Teknik Komputer C",
+  "timezone": "Asia/Jakarta",
+  "source": "Lampiran 2: gambar jadwal yang diberikan pemilik kelas",
+  "entries": [
+    {
+      "id": "agama",
+      "day": "Senin",
+      "title": "Agama",
+      "lecturer": "Imamul Arifin",
+      "start": "13:00",
+      "end": "14:40",
+      "room": "SAW-04.08"
+    },
+    {
+      "id": "praktikum-pemrograman-dasar-2",
+      "day": "Senin",
+      "title": "Praktikum Pemrograman Dasar 2",
+      "lecturer": "Sigit Wasista",
+      "start": "14:40",
+      "end": "16:20",
+      "room": "HI-204"
+    },
+    {
+      "id": "rangkaian-elektronika-2",
+      "day": "Selasa",
+      "title": "Rangkaian Elektronika 2",
+      "lecturer": "Bayu Sandi Marta",
+      "start": "08:00",
+      "end": "09:40",
+      "room": "B 304"
+    },
+    {
+      "id": "matematika-2",
+      "day": "Selasa",
+      "title": "Matematika-2",
+      "lecturer": "Tri Harsono",
+      "start": "10:30",
+      "end": "12:10",
+      "room": "B 203"
+    },
+    {
+      "id": "pemrograman-dasar-2",
+      "day": "Selasa",
+      "title": "Pemrograman Dasar 2",
+      "lecturer": "Sigit Wasista",
+      "start": "13:50",
+      "end": "15:30",
+      "room": "B 303"
+    },
+    {
+      "id": "rangkaian-logika-2",
+      "day": "Rabu",
+      "title": "Rangkaian Logika 2",
+      "lecturer": "Fernando Ardilla",
+      "start": "08:50",
+      "end": "10:30",
+      "room": "SAW-04.08"
+    },
+    {
+      "id": "praktikum-rangkaian-elektronika-2",
+      "day": "Rabu",
+      "title": "Praktikum Rangkaian Elektronika 2",
+      "lecturer": "Fernando Ardilla",
+      "start": "11:20",
+      "end": "13:50",
+      "room": "HI-303"
+    },
+    {
+      "id": "praktikum-rangkaian-logika-2",
+      "day": "Kamis",
+      "title": "Praktikum Rangkaian Logika 2",
+      "lecturer": "Fernando Ardilla",
+      "start": "08:00",
+      "end": "09:40",
+      "room": "HI-304"
+    },
+    {
+      "id": "workshop-basis-data",
+      "day": "Kamis",
+      "title": "Workshop Basis Data",
+      "lecturer": "Dwi Kurnia Basuki",
+      "start": "09:40",
+      "end": "12:10",
+      "room": "HI-202"
+    },
+    {
+      "id": "workshop-instrumentasi-telemetri",
+      "day": "Kamis",
+      "title": "Workshop Instrumentasi & Telemetri",
+      "lecturer": "Dewi Mutiara Sari",
+      "start": "13:50",
+      "end": "16:20",
+      "room": "HI-304"
+    }
+  ]
+}

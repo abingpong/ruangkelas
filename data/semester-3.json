@@ -1,0 +1,20 @@
+﻿{
+  "semesterId": "semester-3-initial",
+  "semester": "Semester 3",
+  "className": "D4 Teknik Komputer C",
+  "timezone": "Asia/Jakarta",
+  "source": "Gambar jadwal yang diberikan pemilik kelas",
+  "entries": [
+    {"id":"praktikum-jaringan-komputer","day":"Senin","title":"Praktikum Jaringan Komputer","lecturer":"Maretha Ruswiansari","start":"13:00","end":"14:40","room":"HI-202"},
+    {"id":"fisika-1-mekanika","day":"Selasa","title":"Fisika 1: Mekanika","lecturer":"Dewi Mutiara Sari","start":"08:00","end":"09:40","room":"A 302"},
+    {"id":"jaringan-komputer","day":"Selasa","title":"Jaringan Komputer","lecturer":"Maretha Ruswiansari","start":"13:00","end":"14:40","room":"PS-07.03"},
+    {"id":"matematika-diskrit","day":"Selasa","title":"Matematika Diskrit","lecturer":"Dwi Kurnia Basuki","start":"14:40","end":"16:20","room":"A 304"},
+    {"id":"struktur-data-dan-algoritma","day":"Rabu","title":"Struktur Data dan Algoritma","lecturer":"Dwi Kurnia Basuki","start":"09:40","end":"11:20","room":"PS-07.03"},
+    {"id":"sinyal-dan-sistem","day":"Rabu","title":"Sinyal dan Sistem","lecturer":"Bima Sena Bayu Dewantara","start":"13:00","end":"14:40","room":"SAW-04.08"},
+    {"id":"praktikum-arsitektur-dan-organisasi-komputer","day":"Rabu","title":"Praktikum Arsitektur dan Organisasi Komputer","lecturer":"Setiawardhana","start":"14:40","end":"16:20","room":"HI-304"},
+    {"id":"workshop-2","day":"Kamis","title":"Workshop 2","lecturer":"Adnan Rachmat Anom Besari","start":"08:50","end":"11:20","room":"HI-301"},
+    {"id":"persamaan-diferensial","day":"Kamis","title":"Persamaan Diferensial","lecturer":"Tri Harsono","start":"11:20","end":"13:50","room":"PS-07.03"},
+    {"id":"praktikum-sinyal-dan-sistem","day":"Kamis","title":"Praktikum Sinyal dan Sistem","lecturer":"Bima Sena Bayu Dewantara","start":"13:50","end":"15:30","room":"HI-204"},
+    {"id":"arsitektur-dan-organisasi-komputer","day":"Jumat","title":"Arsitektur dan Organisasi Komputer","lecturer":"Setiawardhana","start":"09:40","end":"11:20","room":"PS-07.03"}
+  ]
+}

@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `members_credential_nrp_unique` ON `members` (`nrp`) WHERE password_hash IS NOT NULL AND nrp <> '';

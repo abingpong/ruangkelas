@@ -1,0 +1,10 @@
+import {cp,copyFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const source=path.join(root,'node_modules/pdfjs-dist');
+const target=path.join(root,'public/skem/pdfjs');
+await mkdir(target,{recursive:true});
+await copyFile(path.join(source,'build/pdf.worker.min.mjs'),path.join(target,'pdf.worker.min.mjs'));
+for(const folder of ['cmaps','standard_fonts','wasm'])await cp(path.join(source,folder),path.join(target,folder),{recursive:true});
+await copyFile(path.join(source,'LICENSE'),path.join(target,'LICENSE'));

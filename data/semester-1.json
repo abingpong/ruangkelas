@@ -1,0 +1,108 @@
+{
+  "semesterId": "semester-1-archive",
+  "semester": "Semester 1",
+  "className": "D4 Teknik Komputer C",
+  "timezone": "Asia/Jakarta",
+  "source": "Lampiran 1: gambar jadwal yang diberikan pemilik kelas",
+  "entries": [
+    {
+      "id": "pemrograman-dasar-1",
+      "day": "Senin",
+      "title": "Pemrograman Dasar 1",
+      "lecturer": "Sigit Wasista",
+      "start": "08:50",
+      "end": "10:30",
+      "room": "SAW-03.06"
+    },
+    {
+      "id": "matematika-1",
+      "day": "Senin",
+      "title": "Matematika - 1",
+      "lecturer": "Tri Harsono",
+      "start": "10:30",
+      "end": "12:10",
+      "room": "SAW-01.05"
+    },
+    {
+      "id": "rangkaian-elektronika-1",
+      "day": "Senin",
+      "title": "Rangkaian Elektronika 1",
+      "lecturer": "Adnan Rachmat Anom Besari",
+      "start": "13:00",
+      "end": "14:40",
+      "room": "B 202"
+    },
+    {
+      "id": "konsep-teknologi",
+      "day": "Senin",
+      "title": "Konsep Teknologi",
+      "lecturer": "Dadet Pramadihanto",
+      "start": "14:40",
+      "end": "16:20",
+      "room": "SAW-03.06"
+    },
+    {
+      "id": "praktikum-rangkaian-logika-1",
+      "day": "Selasa",
+      "title": "Praktikum Rangkaian Logika 1",
+      "lecturer": "Reni Soelistijorini",
+      "start": "13:00",
+      "end": "14:40",
+      "room": "HI-304"
+    },
+    {
+      "id": "pancasila",
+      "day": "Rabu",
+      "title": "Pancasila",
+      "lecturer": "Firman Arifin/Endro Wahjono/Moh. Zikky/Mochammad Machmud Rifaidi",
+      "start": "10:30",
+      "end": "12:10",
+      "room": "A 301"
+    },
+    {
+      "id": "kewarganegaraan",
+      "day": "Rabu",
+      "title": "Kewarganegaraan",
+      "lecturer": "Fadilah Fahrul Hardiansyah/Fitri Setyorini/Isbat Uzzin Nadhori/Nur Rosyid Mubtadai",
+      "start": "13:00",
+      "end": "14:40",
+      "room": "SAW-04.08"
+    },
+    {
+      "id": "praktikum-pemrograman-dasar-1",
+      "day": "Rabu",
+      "title": "Praktikum Pemrograman Dasar 1",
+      "lecturer": "Sigit Wasista",
+      "start": "14:40",
+      "end": "16:20",
+      "room": "HI-204"
+    },
+    {
+      "id": "workshop-pengukuran-listrik",
+      "day": "Kamis",
+      "title": "Workshop Pengukuran Listrik",
+      "lecturer": "Adnan Rachmat Anom Besari",
+      "start": "08:00",
+      "end": "10:30",
+      "room": "HI-303"
+    },
+    {
+      "id": "rangkaian-logika-1",
+      "day": "Kamis",
+      "title": "Rangkaian Logika 1",
+      "lecturer": "Reni Soelistijorini",
+      "start": "13:00",
+      "end": "14:40",
+      "room": "A 303"
+    },
+    {
+      "id": "praktikum-rangkaian-elektronika-1",
+      "day": "Jumat",
+      "title": "Praktikum Rangkaian Elektronika 1",
+      "lecturer": "Dewi Mutiara Sari",
+      "start": "09:40",
+      "end": "11:20",
+      "room": "HI-303"
+    }
+  ]
+}

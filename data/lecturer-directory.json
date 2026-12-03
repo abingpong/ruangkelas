@@ -1,0 +1,154 @@
+{
+  "sourceUrl": "https://tekkom.pens.ac.id/dosen-dan-staff/",
+  "sourceTitle": "Dosen dan Staff - Program Studi Teknik Komputer PENS",
+  "checkedAt": "2026-11-01",
+  "lecturers": [
+    {
+      "name": "Fernando Ardila",
+      "displayName": "Fernando Ardila, S.ST., M.T., Ph.D.",
+      "photo": "/lecturer-photos/fernando-ardila.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2021/11/nando.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Maretha Ruswiansari",
+      "displayName": "Maretha Ruswiansari, S.ST., M.T.",
+      "photo": "/lecturer-photos/maretha-ruswiansari.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/maretha.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Bayu Sandi Marta",
+      "displayName": "Bayu Sandi Marta, S.ST., M.T.",
+      "photo": "/lecturer-photos/bayu-sandi-marta.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/bayu-sandi-1.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Dadet Pramadihanto",
+      "displayName": "Prof. Ir. Dadet Pramadihanto, M.Eng, Ph.D.",
+      "photo": "/lecturer-photos/dadet-pramadihanto.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2021/11/Dadet.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Riyanto Sigit",
+      "displayName": "Prof. Riyanto Sigit, ST, M.Kom, Ph.D.",
+      "photo": "/lecturer-photos/riyanto-sigit.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/riyanto-sigit.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Tri Harsono",
+      "displayName": "Prof. Tri Harsono, S.Si, M.Kom, Ph.D.",
+      "photo": "/lecturer-photos/tri-harsono.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2021/11/Trison.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Sigit Wasista",
+      "displayName": "Dr. Ir. Sigit Wasista, M.Kom.",
+      "photo": "/lecturer-photos/sigit-wasista.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/sigit-wasista.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Bima Sena Bayu Dewantara",
+      "displayName": "Prof. Dr. Bima Sena Bayu Dewantara, S.ST., M.T.",
+      "photo": "/lecturer-photos/bima-sena-bayu-dewantara.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/bima-sena.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Dwi Kurnia Basuki",
+      "displayName": "Dwi Kurnia Basuki, S.Si., M.Kom., Ph.D.",
+      "photo": "/lecturer-photos/dwi-kurnia-basuki.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2021/11/Dwi-Kurnia-1.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Setiawardhana",
+      "displayName": "Prof. Dr. Setiawardhana, S.T., M.T.",
+      "photo": "/lecturer-photos/setiawardhana.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/setia.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Adnan Rachmat Anom Besari",
+      "displayName": "Adnan Rachmat Anom Besari, S.ST., M.Sc., Ph.D.",
+      "photo": "/lecturer-photos/adnan-rachmat-anom-besari.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2021/11/anom.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Reni Soelistijorini",
+      "displayName": "Reni Soelistijorini, B.Eng, M.T.",
+      "photo": "/lecturer-photos/reni-soelistijorini.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/reni-s.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Iwan Kurnianto Wibowo",
+      "displayName": "Iwan Kurnianto Wibowo, S.ST., M.T.",
+      "photo": "/lecturer-photos/iwan-kurnianto-wibowo.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/iwan-k.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Mochamad Mobed Bachtiar",
+      "displayName": "Mochamad Mobed Bachtiar, S.ST., M.T.",
+      "photo": "/lecturer-photos/mochamad-mobed-bachtiar.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2021/11/Mobed.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Dias Agata",
+      "displayName": "Dias Agata, S.S., M.Pd.",
+      "photo": "/lecturer-photos/dias-agata.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/dias.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Heny Yuniarti",
+      "displayName": "Heny Yuniarti, S.ST., M.T.",
+      "photo": "/lecturer-photos/heny-yuniarti.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/heny.jpg",
+      "photoCheckedAt": "2026-11-01"
+    },
+    {
+      "name": "Dewi Mutiara Sari",
+      "displayName": "Dewi Mutiara Sari, S.ST., M.Sc.",
+      "photo": "/lecturer-photos/dewi-mutiara-sari.jpg",
+      "photoSourceUrl": "https://tekkom.pens.ac.id/wp-content/uploads/2025/09/dewi.jpg",
+      "photoCheckedAt": "2026-11-01"
+    }
+  ],
+  "staff": [
+    {
+      "name": "Rofiulloh Mu’azin Al-Insof",
+      "displayName": "Rofiulloh Mu’azin Al-Insof, A.Md.",
+      "position": "Pranata Komputer",
+      "labs": [
+        "HI-202",
+        "HI-204"
+      ]
+    },
+    {
+      "name": "Eko Susanto",
+      "displayName": "Eko Susanto, S.ST.",
+      "position": "Pranata Laboratorium Pendidikan",
+      "labs": [
+        "HI-301",
+        "HI-304"
+      ]
+    },
+    {
+      "name": "Novitasari Hanifah Putri",
+      "displayName": "Novitasari Hanifah Putri, A.Md.",
+      "position": "Pranata Laboratorium Pendidikan",
+      "labs": [
+        "HI-303"
+      ]
+    }
+  ]
+}
