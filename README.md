@@ -1,74 +1,68 @@
-# Ruang Kelas — D4 Teknik Komputer C (TKC 25 Sinau)
+# Ruang Kelas (D4 Teknik Komputer C, TKC 25 Sinau)
 
-[English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
-
----
+[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 
 ## English
 
-### Overview
+Ruang Kelas is the class portal and PWA for D4 Computer Engineering C at Politeknik Elektronika Negeri Surabaya (PENS). It holds weekly schedules, assignments with Telegram deadline reminders, private Google Drive course files, a browser Cover Maker, and a SKEM form filler and monitor.
 
-An integrated class management web portal and PWA for **D4 Computer Engineering C — Politeknik Elektronika Negeri Surabaya (PENS)**. It centralizes weekly schedules, assignments with automated Telegram reminders, private Google Drive course modules, an in-browser Cover Maker, and an interactive SKEM Generator & Monitoring system.
+- Main site (Vercel gateway): https://tekkomc.vercel.app
+- Backend origin (Cloudflare Workers): https://kelas.nabilsyahputra911.workers.dev
 
-- **Primary URL (Vercel Gateway):** https://tekkomc.vercel.app
-- **Backend Origin (Cloudflare Workers):** https://kelas.nabilsyahputra911.workers.dev
+### What it does
 
-### Key Features
+- Schedules and tasks: Weekly timetables, semester rollover (copies courses, lecturers, and schedules without copying old tasks), per course task filters, submission mode tracking (softfile or hardfile), automatic hiding once deadlines pass (still reachable by course reps and admins under the Expired filter), personal done toggles, official directory of 17 PENS lecturers (`data/lecturer-directory.json`), and global search.
+- Private Google Drive modules: Course reps and admins upload files up to 25 MB (PDF, images, text, Office documents, or ZIP) or external links. Files land in the admin's Google Drive under `Ruang Kelas / Semester / Course / Filename` while Cloudflare D1 stores metadata (and local dev uses Wrangler's R2 emulator). PDFs, images, and text files preview inside the app.
+- Browser Cover Maker (`/cover`): Builds individual and group (2 to 10 members) assignment covers on top of official PDF templates in `public/cover-templates/`, pulling student names and NRPs from the class roster and exporting PDF (A4), PNG, or JPG locally in the browser without sending cover data to the server.
+- SKEM form and monitor (`/skem`, `/skem-monitor`): Fills `public/skem/formulir.pdf` across tabbed steps, saves private PNG signatures in D1 (`member_signatures`), and lets students drag, resize, and rotate (`0 to 359` degrees) PNG, JPG, or PDF evidence locally in memory without uploading raw evidence files. Admins track progress and receive Telegram alerts when PDFs are uploaded through `/api/skem/upload`.
+- Telegram reminders (`@TeknikKomputerC_Bot`): Web bell notifications plus private Telegram alerts 3 days before, 1 day before, and at deadline (WIB), run by a per minute Cloudflare Workers cron job (`/start`, `/status`, `/stop`).
+- Auth and access control: Login uses NRP numbers listed in `data/class-roster.json`. Passwords use PBKDF2 SHA 256 hashes, sessions live in D1 behind `HttpOnly` cookies, temporary passwords must be changed on first login, and admins can issue one time 10 minute reset links. Permissions distinguish Students, Course Reps, and Admins on the server.
 
-1. **Academics, Schedules & Assignments:** Weekly timetables, semester rollover/archiving (copies courses, lecturers, and schedules without copying old tasks), per-course task filtering, submission type tracking (softfile/hardfile), automatic hiding of expired deadlines (viewable/extendable via *Expired* filter), personal completion checkboxes, official directory of 17 PENS lecturers (`data/lecturer-directory.json`), and global search.
-2. **Course Modules & Private Google Drive Storage:** Course reps (PJ) and admins can upload materials up to **25 MB/file** (PDF, images, text, Office docs, ZIP) or external links. Files are stored in the admin's private Google Drive (`Ruang Kelas / Semester / Course / Filename`) with metadata in Cloudflare D1 (and local R2 emulation during development), plus inline previews for PDFs, images, and text.
-3. **In-Browser Cover Maker (`/cover`):** Generates individual and group (2–10 members) assignment covers using official PDF templates (`public/cover-templates/`), auto-filling student names/NRPs from the roster and exporting **PDF (A4)**, **PNG**, or **JPG** purely client-side.
-4. **SKEM Template & Monitoring (`/skem`, `/skem-monitor`):** Fills the official SKEM form (`public/skem/formulir.pdf`) across structured tabs, manages private PNG signatures in D1 (`member_signatures`), and lets students drag, resize, and rotate (`0–359°`) PNG/JPG/PDF evidence locally in the browser without uploading raw evidence files to the server. Admins can monitor submissions and receive Telegram notifications when PDFs are uploaded via `/api/skem/upload`.
-5. **Task Reminders & Telegram Bot (`@TeknikKomputerC_Bot`):** Web bell notifications and private Telegram bot reminders at **H-3 (72h)**, **H-1 (24h)**, and at deadline (WIB) powered by per-minute Cloudflare Workers cron jobs (`/start`, `/status`, `/stop`).
-6. **Authentication, Roles & Security:** NRP-based login restricted to the official class roster (`data/class-roster.json`), **PBKDF2 SHA-256** password hashing, server-side `HttpOnly` sessions, forced first-login password change, one-time 10-minute password reset links issued by admins, and role-based enforcement for **Students**, **Course Reps (PJ)**, and **Admins**.
+### Routes
 
-### Route Map
-
-| Menu / Page | Path | Description |
+| Menu | Path | Purpose |
 | :--- | :--- | :--- |
-| **Dashboard** | `/` | Overview of schedules, active tasks, and class updates |
-| **Tasks** | `/tasks` | Task list, course filter, completion status & deadlines |
-| **Modules** | `/modules` | Course materials & Google Drive file previews |
-| **Schedule** | `/schedule` | Weekly class timetable for the active semester |
-| **Lecturers** | `/lecturers` | Official PENS lecturer directory & contacts |
-| **Cover Maker** | `/cover` | Individual & group assignment cover generator |
-| **SKEM Template** | `/skem` | SKEM form filler, signature editor & evidence attachment |
-| **SKEM Monitor** | `/skem-monitor` | SKEM submission monitoring & verification |
-| **My Profile** | `/profile` | Password change, personal signature & account info |
-| **Class Admin** | `/admin` | Semesters, courses, PJ assignment, roster & password reset |
-| **Public Pages** | `/about`, `/privacy`, `/terms` | App information & Google OAuth verification pages |
+| Dashboard | `/` | Active tasks, schedule overview, class updates |
+| Tasks | `/tasks` | Task list, course filter, completion state, deadlines |
+| Modules | `/modules` | Course files and inline previews |
+| Schedule | `/schedule` | Weekly timetable for the selected semester |
+| Lecturers | `/lecturers` | Official PENS lecturer directory and contacts |
+| Cover Maker | `/cover` | Individual and group cover generator |
+| SKEM Template | `/skem` | SKEM form editor, signature, and evidence placement |
+| SKEM Monitor | `/skem-monitor` | Submission tracking and verification |
+| My Profile | `/profile` | Password update, saved signature, account info |
+| Class Admin | `/admin` | Semesters, courses, course reps, roster, password resets |
+| Public Pages | `/about`, `/privacy`, `/terms` | Public app info for Google OAuth verification |
 
-### Tech Stack & Project Structure
+### Tech stack and project layout
 
-- **Frontend:** Next.js 16 (App Router) + React 19 + Vinext, Tailwind CSS v4, shadcn/ui, Radix UI, Lucide Icons
-- **Backend & Storage:** Cloudflare Workers, Cloudflare D1 (SQLite) + Drizzle ORM, Google Drive API (`drive.file`), Vercel Gateway (`deploy/vercel-gateway/`)
-- **PDF & Notifications:** `pdf-lib` & `pdfjs-dist` (local assets bundled without CDN via `scripts/prepare-skem-pdf.mjs`), Telegram Bot API
+Built with Next.js 16, React 19, Vinext, Tailwind CSS v4, shadcn/ui, Radix UI, Lucide Icons, Cloudflare Workers, Cloudflare D1 with Drizzle ORM, Google Drive API (`drive.file`), Vercel reverse proxy (`deploy/vercel-gateway/`), `pdf-lib`, `pdfjs-dist` (local assets bundled via `scripts/prepare-skem-pdf.mjs`), and Telegram Bot API.
 
 ```text
-├── app/                     # Next.js App Router pages & API Route Handlers (/api/*)
-├── components/              # Dashboard, Cover Maker, SKEM, schedule & shadcn/ui components
-├── db/ & drizzle/           # Drizzle ORM schema and Cloudflare D1 SQL migrations
-├── data/                    # Lecturer directory, initial schedules, and sample class roster
-├── public/                  # Static assets, cover templates, SKEM PDF form, lecturer photos
-├── scripts/                 # Dev/build runners, local D1, Cloudflare, Google Drive & Telegram setup
-├── deploy/vercel-gateway/   # Vercel reverse-proxy gateway to Cloudflare Workers
-└── tests/                   # Renderer unit tests for Cover Maker & SKEM
+├── app/                     # Next.js App Router pages and API routes (/api/*)
+├── components/              # Dashboard, Cover Maker, SKEM, schedule, and UI components
+├── db/ & drizzle/           # Drizzle schema and D1 SQL migrations
+├── data/                    # Lecturer directory, semester schedules, sample class roster
+├── public/                  # Cover templates, SKEM PDF form, lecturer photos
+├── scripts/                 # Dev/build helpers, local D1, Cloudflare, Drive, Telegram scripts
+├── deploy/vercel-gateway/   # Vercel gateway configuration
+└── tests/                   # Cover and SKEM renderer tests
 ```
 
-### Local Development & Tests
+### Local setup and tests
 
-Requires **Node.js `>= 22.13.0`**:
+Requires Node.js 22.13.0 or newer:
 
 ```sh
-npm run install:ci   # on a fresh machine
-npm run dev          # applies local D1 migrations & copies class-roster.example.json if needed
+npm run install:ci
+npm run dev
 npm run lint
 npm run build
 ```
 
-*(On Windows PowerShell where `npm.ps1` is blocked, use `npm.cmd run dev`.)*
+On Windows PowerShell where `npm.ps1` is blocked, run `npm.cmd run dev`. `npm run dev` runs local D1 migrations and copies `data/class-roster.example.json` if `data/class-roster.json` is missing.
 
-Run Cover & SKEM renderer tests:
+Run the renderer test suites:
 
 ```sh
 node --experimental-strip-types --test tests/cover-renderer.test.mjs
@@ -79,35 +73,24 @@ node --experimental-strip-types --test tests/skem-*.test.mjs
 
 ## Bahasa Indonesia
 
-### Gambaran Umum
+Ruang Kelas adalah portal web dan PWA untuk mahasiswa D4 Teknik Komputer C di Politeknik Elektronika Negeri Surabaya (PENS). Di dalamnya tersedia jadwal kuliah, daftar tugas beserta pengingat Telegram, arsip modul di Google Drive, pembuat cover tugas, serta pengisian dan pemantauan SKEM.
 
-Portal manajemen kelas terpadu untuk mahasiswa **D4 Teknik Komputer C — Politeknik Elektronika Negeri Surabaya (PENS)** yang mencakup jadwal kuliah, daftar tugas & pengingat Telegram otomatis, arsip modul Google Drive, Cover Maker, serta Generator & Monitoring SKEM.
+- Alamat utama (Vercel gateway): https://tekkomc.vercel.app
+- Origin backend (Cloudflare Workers): https://kelas.nabilsyahputra911.workers.dev
 
-- **Alamat Utama (Vercel Gateway):** https://tekkomc.vercel.app
-- **Backend Origin (Cloudflare Workers):** https://kelas.nabilsyahputra911.workers.dev
+### Fitur utama
 
-### Fitur Utama
+- Jadwal dan tugas: Jadwal mingguan, manajemen pergantian semester (menyalin mata kuliah, dosen, dan jadwal tanpa membawa tugas lama), filter tugas per mata kuliah, catatan cara dan bentuk pengumpulan, penyembunyian otomatis tugas yang sudah melewati batas waktu (masih bisa dilihat dan diperpanjang PJ atau pengurus di filter Kedaluwarsa), tanda selesai pribadi, direktori 17 dosen resmi PENS (`data/lecturer-directory.json`), dan pencarian global.
+- Modul dan penyimpanan Google Drive privat: PJ mata kuliah dan pengurus dapat mengunggah file hingga 25 MB (PDF, gambar, teks, dokumen Office, atau ZIP) maupun tautan materi. File disimpan di Google Drive pengurus (`Ruang Kelas / Semester / Mata Kuliah / Nama file`) dengan metadata di Cloudflare D1, serta mode lokal memakai emulator R2. PDF, gambar, dan teks bisa dipratinjau langsung di web.
+- Cover Maker (`/cover`): Membuat cover tugas individu atau kelompok (2 sampai 10 anggota) memakai template PDF di `public/cover-templates/`. Nama dan NRP diambil dari daftar kelas, mendukung baris judul bertingkat, dan diekspor langsung di browser ke PDF (A4), PNG, atau JPG tanpa mengirim isi cover ke server.
+- SKEM Template dan Monitoring (`/skem`, `/skem-monitor`): Mengisi formulir `public/skem/formulir.pdf` lewat beberapa tab, menyimpan tanda tangan PNG pribadi di D1 (`member_signatures`), dan mengatur posisi, ukuran, serta rotasi bukti PNG, JPG, atau PDF (0 sampai 359 derajat) langsung di memori browser tanpa mengunggah bukti mentah ke server. Pengurus dapat memantau progres dan menerima notifikasi Telegram saat PDF diunggah ke `/api/skem/upload`.
+- Pengingat tugas dan bot Telegram (`@TeknikKomputerC_Bot`): Notifikasi lonceng web serta pesan bot pribadi pada 3 hari sebelum deadline, 1 hari sebelum deadline, dan saat tenggat (WIB) lewat cron Cloudflare Workers per menit (`/start`, `/status`, `/stop`).
+- Autentikasi dan keamanan: Login memakai NRP yang terdaftar di `data/class-roster.json`. Password di hash dengan PBKDF2 SHA 256, sesi disimpan di server dengan cookie `HttpOnly`, akun baru wajib mengganti password sementara saat masuk pertama kali, dan pengurus dapat membuat tautan reset password sekali pakai yang berlaku 10 menit.
 
-1. **Akademik, Jadwal & Tugas:** Jadwal kuliah mingguan serta pengelolaan pergantian semester (duplikasi mata kuliah, dosen, dan jadwal tanpa menyalin tugas lama), filter tugas per mata kuliah, pencatatan cara & bentuk pengumpulan (softfile/hardfile), penyembunyian otomatis tugas yang melewati deadline (tetap dapat dilihat/diperpanjang oleh PJ & pengurus lewat filter *Kedaluwarsa*), tanda selesai pribadi, direktori 17 dosen & staf resmi PENS (`data/lecturer-directory.json`), serta pencarian global.
-2. **Modul & Penyimpanan Google Drive Privat:** PJ mata kuliah dan pengurus dapat mengunggah materi hingga **25 MB/file** (PDF, gambar, teks, dokumen Office, atau ZIP) maupun tautan materi. File tersimpan privat di Google Drive pengurus (`Ruang Kelas / Semester / Mata Kuliah / Nama file`) dengan metadata di Cloudflare D1 (dan emulator R2 lokal saat pengembangan), serta pratinjau langsung PDF, gambar, dan teks di aplikasi.
-3. **Cover Maker (`/cover`):** Membuat cover tugas **individu** maupun **kelompok (2–10 anggota)** berbasis template PDF resmi (`public/cover-templates/`), mengisi nama/NRP langsung dari daftar kelas, mendukung judul multi-baris, dan mengekspor **PDF (A4)**, **PNG**, atau **JPG** langsung di browser tanpa mengunggah data ke server.
-4. **SKEM Template & Monitoring (`/skem`, `/skem-monitor`):** Mengisi formulir SKEM berbasis template PDF asli (`public/skem/formulir.pdf`), menyimpan tanda tangan PNG privat di D1 (`member_signatures`), serta mengatur lampiran bukti PNG/JPG/PDF langsung di browser (geser, ubah ukuran, putar 0–359° tanpa mengunggah bukti ke server). Pengurus memantau progres SKEM dan menerima notifikasi Telegram saat PDF SKEM baru diunggah via `/api/skem/upload`.
-5. **Pengingat Tugas & Bot Telegram (`@TeknikKomputerC_Bot`):** Notifikasi web dan pesan bot pribadi untuk tenggat **H-3 (72 jam)**, **H-1 (24 jam)**, dan saat deadline (WIB) menggunakan cron Cloudflare Workers per menit (`/start`, `/status`, `/stop`).
-6. **Autentikasi, Peran & Keamanan:** Login berbasis **NRP** sesuai daftar resmi kelas (`data/class-roster.json`), password hash **PBKDF2 SHA-256**, sesi server cookie `HttpOnly` (`SameSite=Lax`), wajib ganti password sementara saat login pertama, tautan reset password sekali pakai (10 menit) lewat pengurus, serta kontrol akses **Mahasiswa**, **PJ Mata Kuliah**, dan **Pengurus/Admin**.
+### Memasang sebagai aplikasi di HP
 
-### Instalasi PWA di HP
+Buka https://tekkomc.vercel.app lalu ketuk Instal aplikasi di halaman login atau menu Lainnya (ikon TKC 25 Sinau). Di Android Chrome pilih menu tiga titik lalu Instal aplikasi, sedangkan di iPhone Safari pilih Bagikan lalu Tambah ke Layar Utama.
 
-Buka `https://tekkomc.vercel.app`, lalu pilih **Instal aplikasi** di halaman login atau menu **Lainnya** (ikon **TKC 25 Sinau**):
-- **Android (Chrome):** Menu `⋮` → **Instal aplikasi** / **Tambahkan ke layar utama**.
-- **iPhone (Safari):** **Bagikan** → **Tambah ke Layar Utama** (aktifkan *Buka sebagai App Web*).
+### Deployment dan dokumentasi
 
-### Deployment & Dokumentasi Terkait
-
-- **Cloudflare Workers & D1:** `npm run hosting:setup`, `npm run hosting:migrate`, `npm run hosting:deploy`, `npm run db:backup`
-- **Google Drive & Telegram:** `npm run drive:connect`, `npm run telegram:prepare`, `npm run telegram:activate`, `npm run telegram:status`
-- **Vercel Gateway:** `npm run vercel:deploy`
-
-Panduan lengkap tersedia di:
-- [HOSTING.md](HOSTING.md) — Setup Cloudflare Workers, D1, Google Drive OAuth, kuota & backup
-- [VERCEL.md](VERCEL.md) — Arsitektur proxy Vercel Gateway ke Cloudflare
-- [DESIGN.md](DESIGN.md) — Sistem desain dan gaya antarmuka aplikasi
+Perintah pengelolaan Cloudflare, Google Drive, Telegram, dan Vercel tersedia di `package.json` (`hosting:*`, `drive:connect`, `telegram:*`, `vercel:deploy`). Panduan lengkapnya ada di [HOSTING.md](HOSTING.md), [VERCEL.md](VERCEL.md), dan [DESIGN.md](DESIGN.md).
